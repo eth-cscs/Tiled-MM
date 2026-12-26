@@ -4,6 +4,7 @@
 
 add_executable(test-multiply "test-multiply.cpp")
 target_link_libraries(test-multiply PRIVATE Tiled-MM cxxopts::cxxopts)
+install(TARGETS test-multiply DESTINATION "${CMAKE_INSTALL_BINDIR}")
 
 ################
 #  unit gtests #

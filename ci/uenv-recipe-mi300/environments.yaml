@@ -13,7 +13,9 @@ gcc-env:
   - comgr
   - rocblas +tensile
   - cxxopts
-  - cmake
+  # same openssl as in the uenv of COSMA (there required by cray-pmi), otherwise
+  # the ROCm stack gets different hashes and isn't found in the build cache
+  - cmake ^openssl certs=system
   variants:
   - +rocm
   - amdgpu_target=gfx942

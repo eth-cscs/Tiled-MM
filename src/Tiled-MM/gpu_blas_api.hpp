@@ -28,7 +28,6 @@
 #pragma once
 
 #include <utility>
-#include <stdexcept>
 
 #if defined(TILED_MM_CUDA)
 #include <cublas_v2.h>

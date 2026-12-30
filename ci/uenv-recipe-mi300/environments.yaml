@@ -1,0 +1,31 @@
+gcc-env:
+  compiler: [gcc]
+  unify: true
+  specs:
+  # Tiled-MM itself is built from source in the CI build job (spack develop),
+  # listing it here pulls all of its dependencies into the base uenv
+  - tiled-mm@master +rocm +tests
+  # pins the whole ROCm stack
+  - hip@7.14.0 ^mesa
+  # required by the cmake config of hip, which falls back to the ones of the
+  # system in /opt/rocm if they aren't in the view
+  - hsa-rocr-dev
+  - comgr
+  - rocblas +tensile
+  - cxxopts
+  # same openssl as in the uenv of COSMA (there required by cray-pmi), otherwise
+  # the ROCm stack gets different hashes and isn't found in the build cache
+  - cmake ^openssl certs=system
+  variants:
+  - +rocm
+  - amdgpu_target=gfx942
+  - amdgpu_target_sram_ecc=gfx942
+  views:
+    # the Tiled-MM under test is installed by the CI build job, not from the view
+    tiledmm:
+      link: roots
+      exclude: [tiled-mm]
+      uenv:
+        add_compilers: true
+        prefix_paths:
+          LD_LIBRARY_PATH: [lib, lib64]

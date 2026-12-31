@@ -531,20 +531,20 @@ void gemm(mm_handle<Scalar>& handle,
         // auto start = std::chrono::steady_clock::now();
         auto status = gpu::runtime_api::host_register(
                 a,
-                ld_a * a_subn * sizeof(Scalar),
+                (std::size_t)ld_a * a_subn * sizeof(Scalar),
                 gpu::runtime_api::flag::HostRegisterDefault);
         gpu::check_runtime_status(status);
         // pin matrix B
         status = gpu::runtime_api::host_register(
                 b,
-                ld_b * b_subn * sizeof(Scalar),
+                (std::size_t)ld_b * b_subn * sizeof(Scalar),
                 gpu::runtime_api::flag::HostRegisterDefault);
         gpu::check_runtime_status(status);
         // pin matrix C
         if (copy_c_back == true || std::abs(beta) >0) {
             status = gpu::runtime_api::host_register(
                     c,
-                    ld_c * c_subn * sizeof(Scalar),
+                    (std::size_t)ld_c * c_subn * sizeof(Scalar),
                     gpu::runtime_api::flag::HostRegisterDefault);
             gpu::check_runtime_status(status);
         }

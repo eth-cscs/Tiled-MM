@@ -81,3 +81,8 @@ transpose_b:
   extends: .run_tests_beverin
   variables:
     TEST_ARGS: -m 1234 -n 4567 -k 1357 --tile_m 500 --tile_n 500 --tile_k 500 --transpose NT --n_streams 2
+
+transpose_a:
+  extends: .run_tests_beverin
+  variables:
+    TEST_ARGS: -m 1234 -n 4567 -k 1357 --tile_m 500 --tile_n 500 --tile_k 500 --transpose TN --n_streams 2

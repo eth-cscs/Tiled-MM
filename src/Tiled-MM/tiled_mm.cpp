@@ -155,7 +155,7 @@ std::tuple<int, int, int> get_tile_sizes(tiled_matrix<Scalar>& a,
     tile_size_m = tile_c.rows();
     tile_size_n = tile_c.cols();
 
-    auto a_tile = a.tile_dimensions({m_tile_id, k_tile_id});
+    auto a_tile = a.tile_dimensions(swap_if_transposed(trans_a, m_tile_id, k_tile_id));
     int temp_m = a_tile.rows();
     int temp_k = a_tile.cols();
 

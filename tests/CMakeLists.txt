@@ -13,3 +13,9 @@ add_test(NAME square-small COMMAND test-multiply -m 1000 -n 1000 -k 1000)
 add_test(NAME square-large COMMAND test-multiply -m 10000 -n 10000 -k 10000)
 add_test(NAME non-square-small COMMAND test-multiply -m 1234 -n 4567 -k 1357)
 add_test(NAME non-square-large COMMAND test-multiply -m 12345 -n 23456 -k 67891)
+
+# tile sizes that don't divide the matrix dimensions, for all transpose combinations
+foreach(trans NN NT TN TT)
+  add_test(NAME uneven-tiles-${trans}
+           COMMAND test-multiply -m 63 -n 80 -k 47 --tile_m 20 --tile_n 20 --tile_k 20 --transpose ${trans})
+endforeach()

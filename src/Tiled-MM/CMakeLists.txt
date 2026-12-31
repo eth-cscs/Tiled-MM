@@ -20,7 +20,7 @@ target_compile_features(Tiled-MM PUBLIC cxx_std_14)
 
 target_compile_definitions(Tiled-MM PUBLIC
                            $<$<BOOL:${TILED_MM_CUDA}>:TILED_MM_CUDA>
-                           $<$<BOOL:${TILED_MM_ROCM}>:TILED_MM_ROCM TILED_MM_ROCBLAS_HAS_SGEMM TILED_MM_ROCBLAS_HAS_DGEMM TILED_MM_ROCBLAS_HAS_ZGEMM>)
+                           $<$<BOOL:${TILED_MM_ROCM}>:TILED_MM_ROCM>)
 
 
 install(TARGETS Tiled-MM

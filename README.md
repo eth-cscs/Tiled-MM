@@ -54,6 +54,7 @@ When building the examples [cxxopts](https://github.com/jarro2783/cxxopts) is re
 The option `-DTILEDMM_GPU_BACKEND` can have the following values:
 - `CUDA`: for NVIDIA GPUs
 - `ROCM`: for AMD GPUs
+- `SYCL`: for Intel GPUs, with the oneAPI DPC++ compiler (`-DCMAKE_CXX_COMPILER=icpx`) and oneMKL. Use SYCL host allocations (`sycl::malloc_host`) for the matrices where possible: tiles of ordinary host memory are copied column by column, which is slow. Applications that pass device pointers must first call `gpu::runtime_api::set_default_queue(queue)` with their own queue.
 
 ## Minimal Working Example
 

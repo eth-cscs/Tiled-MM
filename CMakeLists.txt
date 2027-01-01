@@ -9,7 +9,7 @@ project(Tiled-MM VERSION 2.3.1 LANGUAGES CXX)
 option(TILEDMM_WITH_TESTS "Enable tests." ${MASTER_PROJECT})
 option(TILEDMM_WITH_EXAMPLES "Enable examples." ${MASTER_PROJECT})
 set(TILEDMM_GPU_BACKEND "CUDA" CACHE STRING "GPU backend")
-set_property(CACHE TILEDMM_GPU_BACKEND PROPERTY STRINGS "CUDA" "ROCM")
+set_property(CACHE TILEDMM_GPU_BACKEND PROPERTY STRINGS "CUDA" "ROCM" "SYCL")
 
 option(BUILD_SHARED_LIBS "Build shared libraries." OFF)
 
@@ -22,6 +22,7 @@ message(STATUS "Selected TILEDMM_GPU_BACKEND: ${TILEDMM_GPU_BACKEND}")
 
 set(TILED_MM_CUDA OFF)
 set(TILED_MM_ROCM OFF)
+set(TILED_MM_SYCL OFF)
 # Dependencies
 #
 if(TILEDMM_GPU_BACKEND STREQUAL "CUDA")
@@ -30,8 +31,11 @@ if(TILEDMM_GPU_BACKEND STREQUAL "CUDA")
 elseif(TILEDMM_GPU_BACKEND STREQUAL "ROCM")
     find_package(rocblas REQUIRED)
     set(TILED_MM_ROCM ON)
+elseif(TILEDMM_GPU_BACKEND STREQUAL "SYCL")
+    find_package(MKL CONFIG REQUIRED)
+    set(TILED_MM_SYCL ON)
 else()
-    message(FATAL_ERROR "TILED_MM: GPU Backend must be CUDA or ROCM!")
+    message(FATAL_ERROR "TILED_MM: GPU Backend must be CUDA, ROCM or SYCL!")
 endif()
 
 # Tiled-MM

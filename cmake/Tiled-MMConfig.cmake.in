@@ -14,5 +14,9 @@ if(NOT TARGET Tiled-MM::Tiled-MM)
     find_dependency(rocblas REQUIRED)
   endif()
 
+  if(TILEDMM_GPU_BACKEND STREQUAL "SYCL")
+    find_dependency(MKL CONFIG REQUIRED)
+  endif()
+
   include("${CMAKE_CURRENT_LIST_DIR}/Tiled-MMTargets.cmake")
 endif()
